@@ -1,0 +1,19 @@
+# Personal task data
+paper_task_data/
+
+# Build and release outputs
+PaperTaskWidget.exe
+*.pdb
+dist/
+release/
+bin/
+obj/
+
+# Visual Studio / editor files
+.vs/
+*.user
+*.suo
+
+# OS noise
+Thumbs.db
+Desktop.ini
