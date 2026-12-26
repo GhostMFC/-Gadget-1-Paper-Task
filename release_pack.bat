@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "VERSION=0.1.0"
+set "VERSION=1.0.0"
 if not "%~1"=="" set "VERSION=%~1"
 
 call "%~dp0build_task_widget.bat"

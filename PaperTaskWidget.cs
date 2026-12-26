@@ -2,11 +2,17 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 using Forms = System.Windows.Forms;
+
+[assembly: AssemblyTitle("纸上任务")]
+[assembly: AssemblyProduct("PaperTaskWidget")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0")]
 
 namespace PaperTaskWidget
 {

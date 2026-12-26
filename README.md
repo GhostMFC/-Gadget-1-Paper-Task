@@ -2,6 +2,8 @@
 
 一张可以直接书写的 Windows 桌面便签。点击任务右侧留白即可完成，今日完成的内容会在换日后自动归档。
 
+[下载 Windows 版 v1.0.0（ZIP）](https://github.com/GhostMFC/-Gadget-1-Paper-Task/releases/download/v1.0.0/PaperTaskWidget-v1.0.0.zip) · [全部版本](https://github.com/GhostMFC/-Gadget-1-Paper-Task/releases)
+
 ## 特性
 
 - 拖动窗口四边或四角自由缩放，自动记住位置和大小。
@@ -16,11 +18,7 @@
 
 ## 运行
 
-Windows 上安装 .NET Framework 4.8 后即可双击运行。插画和图标已嵌入程序。
-
-```powershell
-PaperTaskWidget.exe
-```
+将 ZIP 解压到可写的文件夹，双击 `PaperTaskWidget.exe` 即可使用。程序需要 Windows 和 .NET Framework 4.8，插画与图标已内置。
 
 旧版用户请先从托盘退出旧版，再将新版 EXE 放在原来的 `paper_task_data` 旁边。再次双击会唤出已运行的便签。
 
@@ -65,7 +63,7 @@ PaperTaskWidget.exe
 
 ## 打包发布
 
-将生成的 `PaperTaskWidget.exe` 单独压缩为 ZIP 即可发布。
+运行 `release_pack.bat` 会重新编译并生成 `dist/PaperTaskWidget-v1.0.0.zip`，其中包含程序、启动脚本、使用说明和许可证。
 
 ## 开源协议
 
