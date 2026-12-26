@@ -1,11 +1,18 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-if not exist "%CSC%" set "CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
-if not exist "%CSC%" (
-  echo Cannot find .NET Framework csc.exe.
+set "BUILD=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe"
+if not exist "%BUILD%" set "BUILD=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe"
+if not exist "%BUILD%" (
+  echo Cannot find .NET Framework MSBuild.exe.
   exit /b 1
 )
-"%CSC%" /nologo /target:winexe /optimize+ /out:"%~dp0PaperTaskWidget.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll "%~dp0PaperTaskWidget.cs"
-exit /b %errorlevel%
+set "STAGE=%TEMP%\PaperTask-build-%RANDOM%-%RANDOM%"
+"%BUILD%" PaperTaskWidget.csproj /nologo /v:minimal /p:Stage="%STAGE%"
+if errorlevel 1 exit /b 1
+copy /y "%STAGE%\bin\PaperTaskWidget.exe" "%~dp0PaperTaskWidget.exe" >nul
+if errorlevel 1 (
+  echo Exit Paper Task from the tray and build again.
+  exit /b 1
+)
+echo Built PaperTaskWidget.exe

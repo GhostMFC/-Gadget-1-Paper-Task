@@ -1,0 +1,39 @@
+﻿<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PaperTaskWidget</RootNamespace>
+    <AssemblyName>PaperTaskWidget</AssemblyName>
+    <ApplicationIcon>assets\PaperTaskWidgetIcon.ico</ApplicationIcon>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\</OutputPath>
+    <OutputPath Condition="'$(Stage)' != ''">$(Stage)\bin\</OutputPath>
+    <IntermediateOutputPath Condition="'$(Stage)' != ''">$(Stage)\obj\</IntermediateOutputPath>
+    <Optimize>true</Optimize>
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+    <!-- Windows includes the framework runtime even without a developer targeting pack. -->
+    <_TargetFrameworkDirectories Condition="Exists('$(MSBuildToolsPath)\WPF\PresentationCore.dll')">$(MSBuildToolsPath)</_TargetFrameworkDirectories>
+    <WinFXAssemblyDirectory Condition="Exists('$(MSBuildToolsPath)\WPF\PresentationCore.dll')">$(MSBuildToolsPath)\WPF</WinFXAssemblyDirectory>
+    <_FullFrameworkReferenceAssemblyPaths>$(_TargetFrameworkDirectories)</_FullFrameworkReferenceAssemblyPaths>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="System.Xml" />
+    <Compile Include="PaperTaskWidget.cs" />
+    <Compile Include="Appearance.cs" />
+    <Compile Include="TaskList.cs" />
+    <Compile Include="Motion.cs" />
+    <Compile Include="Store.cs" />
+    <Page Include="Note.xaml" />
+    <Resource Include="assets\Mountain.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
